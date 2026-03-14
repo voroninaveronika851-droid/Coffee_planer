@@ -1,0 +1,25 @@
+{
+  "name": "Кофейный планер",
+  "short_name": "КофеПланер",
+  "description": "Планируй дела бодро",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf3e8",
+  "theme_color": "#b17b4e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon_1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon_2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

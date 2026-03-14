@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кофейный планер ☕</title>
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Наши стили -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+</head>
+<body data-theme="light">
+    <!-- Кнопка переключения темы -->
+    <button id="theme-toggle" class="theme-btn">
+        <i class="fa-solid fa-moon"></i>
+        <span>Темная тема</span>
+    </button>
+
+    <!-- Навигация -->
+    <nav class="nav-menu">
+        <button class="nav-btn active" data-page="home">
+            <i class="fa-solid fa-mug-saucer"></i>
+            <span>Главная</span>
+        </button>
+        <button class="nav-btn" data-page="planner">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Планер</span>
+        </button>
+        <button class="nav-btn" data-page="pomodoro">
+            <i class="fa-solid fa-clock"></i>
+            <span>Помодоро</span>
+        </button>
+        <button class="nav-btn" data-page="sleep">
+            <i class="fa-solid fa-moon"></i>
+            <span>Режим</span>
+        </button>
+        <button class="nav-btn" data-page="tips">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Советы</span>
+        </button>
+        <button class="nav-btn" data-page="achievements">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Кофейня</span>
+        </button>
+    </nav>
+
+    <!-- Главная страница -->
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="coffee-steam"></div>
+            
+            <!-- Профиль на главной -->
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2>Привет, <span id="username-display">друг</span>! 👋</h2>
+                        <p id="user-goal-display"></p>
+                    </div>
+                </div>
+                
+                <div class="profile-edit">
+                    <input type="text" id="profile-name" placeholder="Твое имя" value="">
+                    <input type="text" id="profile-goal" placeholder="Цель на сегодня" value="">
+                    <button id="save-profile" class="small-btn">
+                        <i class="fa-solid fa-check"></i> Сохранить
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mood-card">
+                <h3><i class="fa-solid fa-chart-line"></i> Твой кофе-настрой</h3>
+                <div class="coffee-meter">
+                    <div class="coffee-level" id="energy-level" style="width: 0%"></div>
+                </div>
+                <p id="mood-text">Добавь дела, чтобы сварить кофе!</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <div class="stat-number" id="stats-tasks">0</div>
+                    <div class="stat-label">Дел сделано</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <div class="stat-number" id="stats-pomodoros">0</div>
+                    <div class="stat-label">Помодоро</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-calendar"></i>
+                    <div class="stat-number" id="stats-days">0</div>
+                    <div class="stat-label">Дней с нами</div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <i class="fa-solid fa-quote-left"></i>
+                <p id="coffee-quote">"Утро без плана — как кофе без кофеина"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Планер дел -->
+    <div id="planner" class="page">
+        <div class="container">
+            <h1><i class="fa-solid fa-list-check"></i> Кофейный планер</h1>
+            
+            <div class="add-task">
+                <input type="text" id="task-input" placeholder="Например: выпить первый кофе...">
+                <button id="add-task-btn" class="small-btn">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="tasks-list" id="tasks-list">
+                <!-- Сюда будут добавляться задачи -->
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="task-progress" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Помодоро таймер -->
+    <div id="pomodoro" class="page">
+        <div class="container">
+            <h1><i class="fa-solid fa-clock"></i> Кофе-помодоро</h1>
+            
+            <div class="pomodoro-timer">
+                <div class="timer-display" id="timer-display">25:00</div>
+                <div class="timer-phase" id="timer-phase">
+                    <i class="fa-solid fa-mug-hot"></i> Работа
+                </div>
+                <div class="timer-cycle" id="timer-cycle">Цикл 1/4</div>
+                
+                <div class="timer-controls">
+                    <button id="timer-start" class="coffee-btn">
+                        <i class="fa-solid fa-play"></i> Старт
+                    </button>
+                    <button id="timer-pause" class="coffee-btn">
+                        <i class="fa-solid fa-pause"></i> Пауза
+                    </button>
+                    <button id="timer-reset" class="coffee-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Сброс
+                    </button>
+                </div>
+            </div>
+            
+            <div class="pomodoro-settings">
+                <h3><i class="fa-solid fa-gear"></i> Настройки</h3>
+                <div class="settings-grid">
+                    <div>
+                        <label>Работа (мин):</label>
+                        <input type="number" id="pomodoro-work" min="1" max="60" value="25">
+                    </div>
+                    <div>
+                        <label>Перерыв (мин):</label>
+                        <input type="number" id="pomodoro-break" min="1" max="30" value="5">
+                    </div>
+                    <div>
+                        <label>Длинный (мин):</label>
+                        <input type="number" id="pomodoro-long" min="1" max="60" value="15">
+                    </div>
+                    <div>
+                        <label>Циклов:</label>
+                        <input type="number" id="pomodoro-cycles" min="1" max="10" value="4">
+                    </div>
+                </div>
+                <button id="apply-pomodoro-settings" class="settings-btn">
+                    <i class="fa-solid fa-check"></i> Применить
+                </button>
+            </div>
+            
+            <div class="alarm-section">
+                <h3><i class="fa-solid fa-bell"></i> Будильник</h3>
+                <button id="open-alarm" class="alarm-btn">
+                    <i class="fa-solid fa-clock"></i> Открыть будильник
+                </button>
+                <p class="hint">Нажми, чтобы открыть приложение "Часы"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Режим дня -->
+    <div id="sleep" class="page">
+        <div class="container">
+            <h1><i class="fa-solid fa-moon"></i> Режим сна</h1>
+            
+            <div class="sleep-calculator">
+                <p>Во сколько встаёшь?</p>
+                <input type="time" id="wakeup-time" value="07:00">
+                <button id="calculate-sleep" class="coffee-btn">
+                    <i class="fa-solid fa-calculator"></i> Рассчитать
+                </button>
+                
+                <div class="sleep-result" id="sleep-result" style="display: none;">
+                    <h3>Ложись в:</h3>
+                    <div class="sleep-time" id="sleep-time-display">23:00</div>
+                    <p>спи <span id="sleep-hours">8</span> часов</p>
+                </div>
+            </div>
+            
+            <div class="sleep-tips">
+                <h3><i class="fa-solid fa-info-circle"></i> Нормы сна</h3>
+                <ul>
+                    <li>11-14 лет — 9 часов</li>
+                    <li>15+ лет — 8-8.5 часов</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Полезные советы -->
+    <div id="tips" class="page">
+        <div class="container">
+            <h1><i class="fa-solid fa-lightbulb"></i> Полезные советы</h1>
+            
+            <div class="tips-categories">
+                <button class="tip-category active" data-category="sleep">
+                    <i class="fa-solid fa-moon"></i> Сон
+                </button>
+                <button class="tip-category" data-category="study">
+                    <i class="fa-solid fa-book"></i> Учеба
+                </button>
+                <button class="tip-category" data-category="health">
+                    <i class="fa-solid fa-heart"></i> Здоровье
+                </button>
+                <button class="tip-category" data-category="coffee">
+                    <i class="fa-solid fa-mug-hot"></i> Кофе
+                </button>
+            </div>
+            
+            <div class="tips-list" id="tips-list">
+                <!-- Советы -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Кофейня (достижения) -->
+    <div id="achievements" class="page">
+        <div class="container">
+            <h1><i class="fa-solid fa-trophy"></i> Кофейня</h1>
+            
+            <div class="achievements-grid" id="achievements-grid">
+                <!-- Достижения -->
+            </div>
+
+            <div class="daily-coffee">
+                <h3>Кофе сегодня:</h3>
+                <div class="coffee-cups" id="coffee-cups">
+                    <span class="cup">☕</span>
+                    <span class="cup">☕</span>
+                    <span class="cup">☕</span>
+                    <span class="cup">☕</span>
+                    <span class="cup">☕</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div id="coffee-celebration" class="coffee-break" style="display: none;">
+        <h2>☕☕☕</h2>
+        <p id="celebration-text"></p>
+    </div>
+
+    <!-- Скрипты -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker зарегистрирован');
+                    })
+                    .catch(error => {
+                        console.log('Ошибка ServiceWorker:', error);
+                    });
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
