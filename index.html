@@ -18,6 +18,16 @@
     
     <!-- PWA -->
     <link rel="manifest" href="manifest.json">
+    
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/Coffee_planer/sw.js')
+        .then(reg => console.log('SW зарегистрирован'))
+        .catch(err => console.log('Ошибка SW:', err));
+    });
+  }
+</script>
 </head>
 <body data-theme="light">
     <!-- Кнопка переключения темы -->

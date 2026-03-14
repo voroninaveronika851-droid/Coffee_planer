@@ -1,12 +1,12 @@
 const CACHE_NAME = 'coffee-planner-v1';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/script.js',
-  '/manifest.json',
-  '/icon_1.png',
-  '/icon_2.png'
+  '/Coffee_planer/',
+  '/Coffee_planer/index.html',
+  '/Coffee_planer/style.css',
+  '/Coffee_planer/script.js',
+  '/Coffee_planer/manifest.json',
+  '/Coffee_planer/icon_1.png',
+  '/Coffee_planer/icon_2.png'
 ];
 
 self.addEventListener('install', event => {
